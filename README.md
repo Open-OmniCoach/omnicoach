@@ -38,6 +38,7 @@
 
 ## News & Release Roadmap
 
+- **[2026-12-01]** Released the **95.6K seed QA task bank** (`tasks/`: 55,155 MCQ + 40,427 Temporal Grounding) on [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K#seed-tasks).
 - **[2026-11-25]** Released the [arXiv paper](https://arxiv.org/abs/2611.31891).
 - **[2026-11]** Released the **Open-OmniCoach** codebase (`harness/`, `sft/`, `rl/`, `evalkit/`), interactive [project page](https://open-omnicoach.github.io), [**Open-OmniAgent-7B**](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-7B) & [**Open-OmniAgent-30B-A3B**](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B) checkpoints, and [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) trajectory dataset.
 
@@ -49,7 +50,7 @@
 - [x] Qwen3-Omni RL engine, Turn-Level GSPO & GRPO/GSPO recipes ([`rl/`](rl/README.md))
 - [x] Inference & benchmark evaluation via [Video Agent EvalKit](https://github.com/Open-OmniCoach/video-agent-evalkit/tree/omnicoach) (`evalkit/`)
 - [x] [`Open-OmniAgent-7B`](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-7B) & [`Open-OmniAgent-30B-A3B`](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B) checkpoints on Hugging Face
-- [x] [`OmniCoach-240K`](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) trajectory dataset on Hugging Face
+- [x] [`OmniCoach-240K`](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) trajectory dataset & 95.6K seed QA task bank on Hugging Face
 
 **Upcoming**
 - [ ] 17.4K reflection recovery trajectories on [OmniCoach-240K](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K)
@@ -63,9 +64,9 @@
 | --- | --- | --- | --- |
 | [**Open-OmniAgent-7B**](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-7B) | Qwen2.5-Omni-7B | 7B | Available |
 | [**Open-OmniAgent-30B-A3B**](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B) | Qwen3-Omni-30B-A3B-Instruct | 30B (3B active MoE) | Available |
-| [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) | 230.7K multi-span + 17.4K reflection trajectories | 248.2K trajectories | Seed SFT and RL available |
+| [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) | 230.7K multi-span + 17.4K reflection trajectories; 95.6K seed QA tasks | 248.2K trajectories + 95.6K tasks | Seed SFT, RL, and seed QA tasks available |
 
-[**Download and use OmniCoach-240K**](docs/omnicoach-240k.md) to preview trajectories, get the prebuilt SFT or RL Parquet, and prepare training data.
+[**Download and use OmniCoach-240K**](docs/omnicoach-240k.md) to preview trajectories, download the prebuilt SFT Parquet, RL tasks, or seed QA tasks, and prepare training data.
 
 > Browse the released checkpoints and dataset in the [**Open-OmniCoach Hugging Face Collection**](https://huggingface.co/collections/Open-OmniCoach/open-omnicoach-6b02b581ecac90284c6009d9).
 

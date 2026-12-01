@@ -1,6 +1,6 @@
 # Download and use OmniCoach-240K
 
-[OmniCoach-240K on Hugging Face](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) hosts the seed SFT trajectories, prebuilt shared-media SFT Parquet, RL tasks, and source-media manifests. Start with the files for your workflow.
+[OmniCoach-240K on Hugging Face](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) hosts the seed SFT trajectories, prebuilt shared-media SFT Parquet, RL tasks, the seed QA task bank, and source-media manifests. Start with the files for your workflow.
 
 | What you need | Hugging Face path or config |
 | --- | --- |
@@ -8,7 +8,8 @@
 | Download seed trajectory JSONL | `sft/raw_data/seed/` (~3.5 GB) |
 | Train with the prebuilt SFT Parquet | `sft/parquet/seed/` (16 parts, ~856 GB total) |
 | Read the 10,000 RL tasks | `rl/train.parquet` (~1.9 MB) |
-| Identify the original videos and audio | `media/` (~3.9 MB) |
+| Read the 95,582 seed QA tasks | `tasks/` (~115 MB) or `tasks` config, `train` split |
+| Identify the original videos and audio | `media/` (~4.2 MB) |
 
 Install the Hugging Face CLI for the download commands below with `python -m pip install -U huggingface_hub`.
 
@@ -77,13 +78,32 @@ print(batch.to_pylist())
 
 For rollouts, resolve the source media using `video_source` and `video_id`, then prepare the recipe's task JSONL with the required media references. The [RL README](../rl/README.md) covers setup and launch, and the [Agent-GSPO data validator](../rl/examples/_common/agent_recipe.py) defines the JSONL fields and media references accepted by that recipe.
 
+## Download seed QA tasks
+
+`tasks/` contains the 95,582 TimeLens2 seed QA tasks behind the seed trajectories and RL tasks: 55,155 six-option MCQ tasks in `tasks/mcq.jsonl` and 40,427 temporal grounding tasks in `tasks/temporal_grounding.jsonl`. Browse them in the [Dataset Viewer](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K/viewer/tasks/train), load them with `datasets`, or download the JSONL files directly:
+
+```bash
+hf download Open-OmniCoach/OmniCoach-240K --repo-type dataset \
+  --include 'tasks/*.jsonl' \
+  --local-dir ./OmniCoach-240K
+```
+
+```python
+from datasets import load_dataset
+
+tasks = load_dataset("Open-OmniCoach/OmniCoach-240K", "tasks", split="train")
+mcq = tasks.filter(lambda r: r["question_type"] == "MCQ")
+```
+
+See the [Seed Tasks section on the dataset card](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K#seed-tasks) for the field schema, `label_source` (`original` vs. `consensus_relabel`), and evidence annotations.
+
 ## Acquire original media
 
-The media manifest covers 22,152 unique videos. Obtain the original videos from their official releases and match on `video_source` and `video_id`. Use `used_in` in `media/media_sources.jsonl` to select the videos for your workflow.
+The media manifest covers 23,039 unique videos. Obtain the original videos from their official releases and match on `video_source` and `video_id`. Use `used_in` in `media/media_sources.jsonl` to select the videos for your workflow.
 
 | `video_source` | Unique videos | Official release |
 | --- | ---: | --- |
-| `timelens2` | 15,419 | [MCG-NJU/TimeLens2-93K](https://huggingface.co/datasets/MCG-NJU/TimeLens2-93K). Use `timelens2_tar_shard` in the manifest to identify the archive. |
+| `timelens2` | 16,306 | [MCG-NJU/TimeLens2-93K](https://huggingface.co/datasets/MCG-NJU/TimeLens2-93K). Use `timelens2_tar_shard` in the manifest to identify the archive. |
 | `omnivideo_100k` | 4,546 | [MiG-NJU/OmniVideo-100K](https://huggingface.co/datasets/MiG-NJU/OmniVideo-100K) |
 | `cinepile` | 1,308 | [tomg-group-umd/cinepile](https://huggingface.co/datasets/tomg-group-umd/cinepile). Accept the dataset terms on Hugging Face. |
 | `cgbench` | 879 | [CG-Bench/CG-Bench](https://huggingface.co/datasets/CG-Bench/CG-Bench). Accept the dataset terms on Hugging Face. |

@@ -38,6 +38,7 @@
 
 ## 发布动态与路线图
 
+- **[2026-12-01]** 已在 [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K#seed-tasks) 发布 **95.6K 种子 QA 任务库**（`tasks/`：55,155 条 MCQ + 40,427 条时序定位）。
 - **[2026-11-25]** 已发布 [arXiv 论文](https://arxiv.org/abs/2611.31891)。
 - **[2026-11]** 正式发布 **Open-OmniCoach** 开源代码（`harness/`、`sft/`、`rl/`、`evalkit/`）、[项目主页](https://open-omnicoach.github.io)、[**Open-OmniAgent-7B**](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-7B) 与 [**Open-OmniAgent-30B-A3B**](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B) 模型权重，以及 [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) 轨迹数据集。
 
@@ -49,7 +50,7 @@
 - [x] Qwen3-Omni RL 引擎、Turn-Level GSPO 与 GRPO/GSPO 配方（[`rl/`](rl/README.md)）
 - [x] 推理与基准评测集成 [Video Agent EvalKit](https://github.com/Open-OmniCoach/video-agent-evalkit/tree/omnicoach)（`evalkit/`）
 - [x] Hugging Face 模型权重（[`Open-OmniAgent-7B`](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-7B) & [`Open-OmniAgent-30B-A3B`](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B)）
-- [x] Hugging Face 轨迹数据集（[`OmniCoach-240K`](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K)）
+- [x] Hugging Face 轨迹数据集与 95.6K 种子 QA 任务库（[`OmniCoach-240K`](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K)）
 
 **即将发布**
 - [ ] [OmniCoach-240K](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) 的 17.4K 反思纠错轨迹
@@ -63,9 +64,9 @@
 | --- | --- | --- | --- |
 | [**Open-OmniAgent-7B**](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-7B) | Qwen2.5-Omni-7B | 7B | 已发布 |
 | [**Open-OmniAgent-30B-A3B**](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B) | Qwen3-Omni-30B-A3B-Instruct | 30B（3B 激活 MoE） | 已发布 |
-| [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) | 230.7K 多片段轨迹 + 17.4K 反思纠错轨迹 | 248.2K 轨迹 | 种子 SFT 与 RL 数据已发布 |
+| [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) | 230.7K 多片段轨迹 + 17.4K 反思纠错轨迹；95.6K 种子 QA 任务 | 248.2K 轨迹 + 95.6K 任务 | 种子 SFT、RL 与种子 QA 任务已发布 |
 
-[**OmniCoach-240K 下载与使用指南**](docs/omnicoach-240k.md)提供轨迹预览、预构建 SFT 与 RL Parquet 下载，以及训练数据准备说明。
+[**OmniCoach-240K 下载与使用指南**](docs/omnicoach-240k.md)提供轨迹预览、预构建 SFT Parquet、RL 与种子 QA 任务下载，以及训练数据准备说明。
 
 ## 核心性能一览
 
