@@ -12,6 +12,7 @@
   <a href="https://github.com/Open-OmniCoach/omnicoach/stargazers"><img src="https://img.shields.io/github/stars/Open-OmniCoach/omnicoach?style=social" alt="GitHub Stars"></a>
   <a href="https://arxiv.org/abs/2611.31891"><img src="https://img.shields.io/badge/arXiv-2611.31891-B31B1B?logo=arxiv&logoColor=white" alt="arXiv:2611.31891"></a>
   <a href="https://open-omnicoach.github.io"><img src="https://img.shields.io/badge/Project-Page-2E5D66?logo=googlechrome&logoColor=white" alt="Project Page"></a>
+  <a href="https://paperswithcode.co/api/v1/papers/2611.31891/leaderboard-badge-link?eval=51936"><img src="https://paperswithcode.co/api/v1/papers/2611.31891/leaderboard-badge.svg?eval=51936&live=1" alt="Papers with Code: #3 on LVOmniBench"></a>
   <a href="https://huggingface.co/collections/Open-OmniCoach/open-omnicoach-6b02b581ecac90284c6009d9"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Collection-Open--OmniCoach-FFD21E" alt="HF Collection"></a>
   <a href="https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-Open--OmniAgent_30B-F59E0B" alt="HF Model 30B"></a>
   <a href="https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-OmniCoach--240K-3B82F6" alt="HF Dataset"></a>
