@@ -36,6 +36,7 @@
 - **OmniCoach-240K 高质量轨迹数据**：共 **248.2K** 条结果校验轨迹（**230.7K** 多片段轨迹 + **17.4K** 反思纠错轨迹），结合细粒度音视频证据时间线与步级纠错恢复监督构建。
 - **SEPO + Turn-Level GSPO**：提出步级证据引导策略优化（**SEPO**），按每轮工具调用带来的证据覆盖与时序定位增量（$\Delta U$）分配步骤级优势，并在升级版 [`THUDM/slime`](https://github.com/THUDM/slime) 上通过 Turn-Level GSPO 实现端到端强化学习。
 - **7B 与 30B 基座一致大幅提升**：**Open OmniAgent-30B** 在 9 个基准上较 Qwen3-Omni-30B-A3B 平均提升 **+6.3 pp**（其中 LVOmniBench **+12.2 pp**、LVBench **+13.3 pp**、Video-MME v2 **+10.3 pp**）；**Open OmniAgent-7B** 在 5 个全模态视频基准上较 Qwen2.5-Omni-7B 平均提升 **+6.3 pp**。
+- **高效可复现评测（`evalkit/`）**：基于 [Video Agent EvalKit](https://github.com/Open-OmniCoach/video-agent-evalkit/tree/omnicoach)，借助共享音视频解码缓存、`file://` 本地零拷贝传输与多副本粘性路由，在 **8 卡（4×TP2 SGLang 副本）** 上约 **1 小时** 即可测完 **Open-OmniAgent-30B-A3B** 在 4 个核心全模态基准（**Daily-Omni、OmniVideoBench、LVOmniBench、WorldSense**）上的全部结果。
 
 ## 发布动态与路线图
 
@@ -135,6 +136,12 @@ cd omnicoach
 ### 模型部署、推理与基准评测
 
 请按 [`docs/deployment.md`](docs/deployment.md) 启动 OpenAI 兼容模型服务（SGLang / vLLM），随后通过 `evalkit/`（`omnicoach` 分支）运行推理与基准评测：见 [`evalkit` 集成指南](https://github.com/Open-OmniCoach/video-agent-evalkit/blob/omnicoach/examples/omni_agent/README.md)。
+
+**高效全量评测（约 1 小时测完 4 个核心全模态基准）：** 在 **8 卡（4 个 TP=2 SGLang 副本）** 配置下，`evalkit/` 约 **1 小时** 即可完成 **Open-OmniAgent-30B-A3B** 在 **Daily-Omni、OmniVideoBench、LVOmniBench、WorldSense** 四个核心基准上的全量多轮评测：
+
+- **共享解码媒体缓存（`OMNI_AGENT_MEDIA_CACHE_ROOT`）**：按视频一次性解码视频帧与 16 kHz 音频，跨题目、跨轮次、跨 checkpoint 复用，省去重复 FFmpeg/Decord 解码开销。
+- **本地零拷贝传输（`media_transport: file_uri`）**：同机部署时直接传递 `file://` 路径给 SGLang/vLLM，避免每轮多图/音频反复 base64 编解码与 HTTP 传输膨胀。
+- **多副本粘性路由 + 异步并发续跑**：`evalkit serve` 统一拉起多卡多副本，按轨迹粘性路由到同一副本以最大化复用 KV/Prefix Cache，并原生支持限流并发、失败重试与断点续跑。
 
 ### SFT / RL / Harness 训练与采集入口
 

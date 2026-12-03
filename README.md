@@ -36,6 +36,7 @@
 - **OmniCoach-240K trajectory dataset**: **248.2K** outcome-verified trajectories (**230.7K** multi-span + **17.4K** reflection recovery trajectories) built with fine-grained audio-visual evidence timelines and stepwise error-recovery supervision.
 - **SEPO + Turn-Level GSPO**: Step-Level Evidence-Guided Policy Optimization (**SEPO**) scales per-turn RL advantages by incremental evidence coverage and localization gain ($\Delta U$), trained end-to-end on upgraded [`THUDM/slime`](https://github.com/THUDM/slime) with Turn-Level GSPO.
 - **Consistent gains across 7B and 30B backbones**: **Open OmniAgent-30B** improves average accuracy over Qwen3-Omni-30B-A3B by **+6.3 pp** across 9 benchmarks, including **+12.2 pp** on LVOmniBench, **+13.3 pp** on LVBench, and **+10.3 pp** on Video-MME v2; **Open OmniAgent-7B** improves 5-benchmark omni-video average over Qwen2.5-Omni-7B by **+6.3 pp**.
+- **Fast, reproducible evaluation (`evalkit/`)**: Built on [Video Agent EvalKit](https://github.com/Open-OmniCoach/video-agent-evalkit/tree/omnicoach), evaluating **Open-OmniAgent-30B-A3B** across all 4 core omni-video benchmarks (**Daily-Omni, OmniVideoBench, LVOmniBench, WorldSense**) takes **~1 hour** on **8× GPUs (4× TP=2 SGLang replicas)** via shared decoded media caching, zero-copy `file://` transport, and sticky multi-replica routing.
 
 ## News & Release Roadmap
 
@@ -219,7 +220,13 @@ git submodule update --init --recursive
 
 ### 1. Serve & Evaluate Open-OmniAgent (`evalkit/`)
 
-Start an OpenAI-compatible multimodal server (see [`docs/deployment.md`](docs/deployment.md)), then run single-video inference or benchmark suites from the `evalkit/` submodule (`omnicoach` branch; see [`evalkit` OmniCoach setup](https://github.com/Open-OmniCoach/video-agent-evalkit/blob/omnicoach/examples/omni_agent/README.md)):
+Start an OpenAI-compatible multimodal server (see [`docs/deployment.md`](docs/deployment.md)), then run single-video inference or benchmark suites from the `evalkit/` submodule (`omnicoach` branch; see [`evalkit` OmniCoach setup](https://github.com/Open-OmniCoach/video-agent-evalkit/blob/omnicoach/examples/omni_agent/README.md)).
+
+**Fast end-to-end evaluation (~1 hour for 4 core omni-video benchmarks):** On **8× GPUs (4× TP=2 SGLang replicas)**, `evalkit/` finishes evaluating **Open-OmniAgent-30B-A3B** across all four default omni-video suites (**Daily-Omni, OmniVideoBench, LVOmniBench, WorldSense**) in **~1 hour**:
+
+- **Shared decoded media cache (`OMNI_AGENT_MEDIA_CACHE_ROOT`)**: Decodes video frames and 16 kHz audio once per video and reuses them across questions, turns, and checkpoints—eliminating redundant FFmpeg/Decord overhead.
+- **Zero-copy local media transport (`media_transport: file_uri`)**: Passes local `file://` paths directly to colocated SGLang/vLLM servers instead of base64-encoding frames and audio on every turn.
+- **Multi-replica sticky routing & bounded async concurrency**: `evalkit serve` manages multi-GPU SGLang/vLLM replicas while pinning multi-turn trajectories to the same replica for KV/prefix cache reuse, with automatic retry and checkpointed resume.
 
 ```bash
 cd evalkit
