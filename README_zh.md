@@ -38,7 +38,7 @@
 - **7B 与 30B 基座一致大幅提升**：**Open OmniAgent-30B** 在 9 个基准上较 Qwen3-Omni-30B-A3B 平均提升 **+6.3 pp**（其中 LVOmniBench **+12.2 pp**、LVBench **+13.3 pp**、Video-MME v2 **+10.3 pp**）；**Open OmniAgent-7B** 在 5 个全模态视频基准上较 Qwen2.5-Omni-7B 平均提升 **+6.3 pp**。
 - **高效可复现评测（`evalkit/`）**：基于 [Video Agent EvalKit](https://github.com/Open-OmniCoach/video-agent-evalkit/tree/omnicoach)，借助共享音视频解码缓存、`file://` 本地零拷贝传输与多副本粘性路由，在 **8 卡（4×TP2 SGLang 副本）** 上约 **1 小时** 即可测完 **Open-OmniAgent-30B-A3B** 在 4 个核心全模态基准（**Daily-Omni、OmniVideoBench、LVOmniBench、WorldSense**）上的全部结果。
 
-## 发布动态与路线图
+## 发布动态
 
 - **[2026-12-01]** 已在 [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K#seed-tasks) 发布 **95.6K 种子 QA 任务库**（`tasks/`：55,155 条 MCQ + 40,427 条时序定位）。
 - **[2026-11-25]** 已发布 [arXiv 论文](https://arxiv.org/abs/2611.31891)。
@@ -54,11 +54,7 @@
 - [x] Hugging Face 模型权重（[`Open-OmniAgent-7B`](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-7B) & [`Open-OmniAgent-30B-A3B`](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B)）
 - [x] Hugging Face 轨迹数据集与 95.6K 种子 QA 任务库（[`OmniCoach-240K`](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K)）
 
-**即将发布**
-- [ ] [OmniCoach-240K](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) 的 17.4K 反思纠错轨迹
-- [ ] 完整 SEPO 步级信用 RL 配方
-
-> ⭐ 欢迎点击 **Star / Watch** 关注仓库，17.4K 反思轨迹与完整 SEPO 配方发布后将第一时间更新！
+> ⭐ 欢迎点击 **Star / Watch** 关注仓库更新！
 
 ## 模型与数据集
 
@@ -112,7 +108,7 @@
 
 轨迹级统一优势无法区分一次 rollout 中“拿到关键证据的步骤”和“冗余调用”。**SEPO** 基于每步新覆盖的标注证据增益 $\Delta U$ 计算步级过程信用，并通过 **Turn-Level GSPO**（`--use-turn-level-gspo`）按轮次计算几何平均重要性比率进行策略更新。
 
-> **说明：** 当前仓库已在 [`rl/`](rl/README.md) 开放通用的 Turn-Level GSPO 引擎（`--use-turn-level-gspo`）与纯结果奖励的 Agent-GSPO 配方；完整的 SEPO 步级信用配方计划后续发布。
+> **说明：** 当前仓库已在 [`rl/`](rl/README.md) 开放通用的 Turn-Level GSPO 引擎（`--use-turn-level-gspo`）与纯结果奖励的 Agent-GSPO 配方。当前版本未包含完整的 SEPO 步级信用配方。
 
 ## 仓库目录与快速开始
 

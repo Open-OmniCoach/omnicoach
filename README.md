@@ -38,7 +38,7 @@
 - **Consistent gains across 7B and 30B backbones**: **Open OmniAgent-30B** improves average accuracy over Qwen3-Omni-30B-A3B by **+6.3 pp** across 9 benchmarks, including **+12.2 pp** on LVOmniBench, **+13.3 pp** on LVBench, and **+10.3 pp** on Video-MME v2; **Open OmniAgent-7B** improves 5-benchmark omni-video average over Qwen2.5-Omni-7B by **+6.3 pp**.
 - **Fast, reproducible evaluation (`evalkit/`)**: Built on [Video Agent EvalKit](https://github.com/Open-OmniCoach/video-agent-evalkit/tree/omnicoach), evaluating **Open-OmniAgent-30B-A3B** across all 4 core omni-video benchmarks (**Daily-Omni, OmniVideoBench, LVOmniBench, WorldSense**) takes **~1 hour** on **8× GPUs (4× TP=2 SGLang replicas)** via shared decoded media caching, zero-copy `file://` transport, and sticky multi-replica routing.
 
-## News & Release Roadmap
+## Release News
 
 - **[2026-12-01]** Released the **95.6K seed QA task bank** (`tasks/`: 55,155 MCQ + 40,427 Temporal Grounding) on [**OmniCoach-240K**](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K#seed-tasks).
 - **[2026-11-25]** Released the [arXiv paper](https://arxiv.org/abs/2611.31891).
@@ -54,11 +54,7 @@
 - [x] [`Open-OmniAgent-7B`](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-7B) & [`Open-OmniAgent-30B-A3B`](https://huggingface.co/Open-OmniCoach/Open-OmniAgent-30B-A3B) checkpoints on Hugging Face
 - [x] [`OmniCoach-240K`](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K) trajectory dataset & 95.6K seed QA task bank on Hugging Face
 
-**Upcoming**
-- [ ] 17.4K reflection recovery trajectories on [OmniCoach-240K](https://huggingface.co/datasets/Open-OmniCoach/OmniCoach-240K)
-- [ ] Full SEPO step-level credit RL recipe
-
-> ⭐ **Star / Watch** this repository to stay notified when the 17.4K reflection trajectories and full SEPO RL recipe are released!
+> ⭐ **Star / Watch** this repository for updates!
 
 ## Model and Dataset Zoo
 
@@ -176,7 +172,7 @@ Starting from a coarse overview of the video, the agent iteratively requests fin
 
 Trajectory-level RL rewards assign the same advantage to every step in a rollout, blurring useful evidence retrieval and redundant calls. **SEPO** scores each tool turn by its incremental gain in annotated evidence coverage and temporal localization ($\Delta U$), combining outcome advantage with step-conditioned leave-one-out process credit and optimizing per-turn policy ratios via **Turn-Level GSPO** (`--use-turn-level-gspo`).
 
-> **Note:** The generic Turn-Level GSPO engine (`--use-turn-level-gspo`) and outcome-based Agent-GSPO recipe are included in [`rl/`](rl/README.md). The full SEPO step-level credit recipe is planned for a future release.
+> **Note:** The generic Turn-Level GSPO engine (`--use-turn-level-gspo`) and outcome-based Agent-GSPO recipe are included in [`rl/`](rl/README.md). The full SEPO step-level credit recipe is not included.
 
 ## Repository Structure
 
